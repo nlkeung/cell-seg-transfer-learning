@@ -1,5 +1,9 @@
 # Transfer Learning On Cell Segmentation Datasets
 
+This project investigates the performance of the U-Net segmentation model on the LIVECell dataset. A U-Net model with a pre-trained ResNet34 encoder will be finetuned on phase-contrast microscopy images. The decoder will be trained to predict a pixel-level mask to distinguish cells from the background. 
+
+Different models will be trained on subsets of the data, ranging from round microglia cells like BV-2 to more irregularly-shaped cells like A172. They will all be assessed on the same test set containing all cell types to assess generalizability. 
+
 ## To Run
 
 ### Load Data
