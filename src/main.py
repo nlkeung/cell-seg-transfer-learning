@@ -45,7 +45,7 @@ def main():
         config["batch_size"] = 8
 
     device = get_device()
-    if device.type == "cuda":
+    if not device.type == "cuda":
         config["num_workers"] = 0
     num_workers = config["num_workers"]
     batch_size = config["batch_size"]
