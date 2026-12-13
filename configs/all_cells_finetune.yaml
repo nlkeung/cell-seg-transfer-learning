@@ -1,7 +1,7 @@
-name: a172_only
+name: all_cells_finetune
 
 # Data
-cell_types: [A172]
+cell_types: null    # train and val only. null = all, or a list, e.g. [BV2] or [BV2, A172]
 
 # Model
 encoder: resnet34

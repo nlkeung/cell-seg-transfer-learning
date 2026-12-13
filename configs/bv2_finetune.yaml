@@ -1,4 +1,4 @@
-name: bv2_only
+name: bv2_finetune
 
 # Data
 cell_types: [BV2]
