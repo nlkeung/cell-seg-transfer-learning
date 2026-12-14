@@ -68,7 +68,7 @@ def main():
         test_rows = random.sample(test_rows, k=30)
     print(f"Train: {len(train_rows)}, Val: {len(val_rows)}, Test: {len(test_rows)}")
 
-    train_loader = make_loader(train_rows, batch_size, num_workers, shuffle=True)
+    train_loader = make_loader(train_rows, batch_size, num_workers, shuffle=True, augment=config["augment"])
     val_loader = make_loader(val_rows, batch_size, num_workers)
 
     

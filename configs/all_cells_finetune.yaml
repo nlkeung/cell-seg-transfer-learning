@@ -2,6 +2,7 @@ name: all_cells_finetune
 
 # Data
 cell_types: null    # train and val only. null = all, or a list, e.g. [BV2] or [BV2, A172]
+augment: true
 
 # Model
 encoder: resnet34
@@ -11,7 +12,7 @@ num_workers: 4
 
 # Training
 stage1:             # frozen encoder, train decoder only
-  epochs: 20
+  epochs: 25
   lr: 1.0e-3
 stage2:             # unfrozen encoder, finetune everything
   epochs: 25
