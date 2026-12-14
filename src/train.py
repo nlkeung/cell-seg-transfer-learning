@@ -12,8 +12,9 @@ from src.utils import save_json
 
 def train_one_epoch(model, data_loader, loss_fn, optimizer, device):
     model.train()
-    if encoder_is_frozen(model):
-        model.encoder.eval()  # keep frozen BatchNorm statistics fixed
+    # if encoder_is_frozen(model):
+    #     model.encoder.eval()  # keep frozen BatchNorm statistics fixed
+    model.encoder.eval()
 
     running_loss = 0.0
     samples_seen = 0
