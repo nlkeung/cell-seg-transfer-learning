@@ -1,4 +1,4 @@
-name: all_cells_finetune_dice
+name: all_cells_dice
 
 # Data
 cell_types: null    # train and val only. null = all, or a list, e.g. [BV2] or [BV2, A172]
@@ -8,7 +8,7 @@ augment: true
 
 # Model
 encoder: resnet34
-loss: bce_dice
+loss: dice
 
 # Training
 stage1:             # frozen encoder, train decoder only

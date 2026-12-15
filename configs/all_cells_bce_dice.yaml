@@ -1,0 +1,19 @@
+name: all_cells_bce_dice
+
+# Data
+cell_types: null    # train and val only. null = all, or a list, e.g. [BV2] or [BV2, A172]
+batch_size: 16
+num_workers: 4
+augment: true
+
+# Model
+encoder: resnet34
+loss: bce_dice
+
+# Training
+stage1:             # frozen encoder, train decoder only
+  epochs: 25
+  lr: 1.0e-3
+stage2:             # unfrozen encoder, finetune everything
+  epochs: 25
+  lr: 1.0e-5

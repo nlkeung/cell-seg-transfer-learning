@@ -13,6 +13,7 @@ import random
 
 import torch.nn as nn
 import torch.optim as optim
+import segmentation_models_pytorch as smp
 import yaml
 
 from src.data import ROOT, filter_cell_types, get_split, load_manifest, make_loader
@@ -79,6 +80,10 @@ def main():
         loss_fn = nn.BCEWithLogitsLoss(reduction="mean")
     elif config["loss"] == "bce_dice":
         loss_fn = BCEDiceWithLogitsLoss(bce_weight=0.5, dice_weight=0.5)
+    elif config["loss"] == "dice":
+        loss_fn = smp.losses.DiceLoss(mode="binary", from_logits=True)
+    else:
+        raise ModuleNotFoundError("Unrecognized loss function")
 
     
     # Stage 1: Frozen encoder, training decoder
