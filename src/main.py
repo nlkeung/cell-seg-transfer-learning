@@ -90,7 +90,7 @@ def main():
     # Stage 2: Finetuning from best checkpoint
     model = build_model(config["encoder"], ckpt_path=ckpt_1, device=device)
     unfreeze_encoder(model)
-    print("Stage 2 trainable parameters: {:,} / {:,}".format(*count_trainable(model)))
+    print("\nStage 2 trainable parameters: {:,} / {:,}".format(*count_trainable(model)))
     optimizer = optim.Adam(model.parameters(), lr=config["stage2"]["lr"])
     history_2, ckpt_2 = fit(model, train_loader, val_loader, loss_fn, optimizer, device,
                             config["stage2"]["epochs"], run_dir, stage="finetuned")
