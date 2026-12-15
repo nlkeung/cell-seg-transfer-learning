@@ -12,8 +12,8 @@ from src.utils import save_json
 
 def train_one_epoch(model, data_loader, loss_fn, optimizer, device):
     model.train()
-    # if encoder_is_frozen(model):
-    #     model.encoder.eval()  # keep frozen BatchNorm statistics fixed
+    # Always set encoder to eval mode
+    # Keep BatchNorm statistics from ImageNet (prevents sudden increase in loss)
     model.encoder.eval()
 
     running_loss = 0.0
