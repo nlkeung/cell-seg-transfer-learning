@@ -2,13 +2,13 @@ name: all_cells_finetune
 
 # Data
 cell_types: null    # train and val only. null = all, or a list, e.g. [BV2] or [BV2, A172]
+batch_size: 16
+num_workers: 4
 augment: true
 
 # Model
 encoder: resnet34
 loss: bce
-batch_size: 16
-num_workers: 4
 
 # Training
 stage1:             # frozen encoder, train decoder only

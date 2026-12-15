@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 MANIFEST_PATH = DATA_DIR / "processed" / "manifest.csv"
 
+ORIG_HEIGHT = 520  # rows below this are padding
+
 
 def load_manifest(manifest_path=MANIFEST_PATH):
     with open(manifest_path, newline="") as f:
@@ -58,9 +60,14 @@ class LiveCell(Dataset):
         mask = self.to_tensor(mask)                # (1, 544, 704), values 0 or 1
 
         # Note: a flip moves the bottom padding (vflip) or is harmless (hflip). Only hflip here
-        if self.augment and random.random() < 0.5:
-            img = transforms.functional.hflip(img)
-            mask = transforms.functional.hflip(mask)
+        if self.augment:
+            if random.random() < 0.5:
+                img = transforms.functional.hflip(img)
+                mask = transforms.functional.hflip(mask)
+            if random.random() < 0.5:
+                # Flip original image, keep padding
+                img[:, :ORIG_HEIGHT, :] = transforms.functional.vflip(img[:, :ORIG_HEIGHT, :])
+                mask[:, :ORIG_HEIGHT, :] = transforms.functional.vflip(mask[:, :ORIG_HEIGHT, :])
 
         return img, mask
 

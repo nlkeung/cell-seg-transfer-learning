@@ -2,18 +2,18 @@ name: skbr3_finetune
 
 # Data
 cell_types: [SkBr3]
+batch_size: 16
+num_workers: 4
 augment: true
 
 # Model
 encoder: resnet34
 loss: bce
-batch_size: 16
-num_workers: 4
 
 # Training
 stage1:             # frozen encoder, train decoder only
-  epochs: 25
+  epochs: 50
   lr: 1.0e-3
 stage2:             # unfrozen encoder, finetune everything
-  epochs: 25
+  epochs: 50
   lr: 1.0e-5
