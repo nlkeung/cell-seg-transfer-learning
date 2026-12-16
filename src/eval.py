@@ -3,9 +3,7 @@
 import torch
 from tqdm import tqdm
 
-from src.data import make_loader
-
-ORIG_HEIGHT = 520  # rows below this are padding
+from src.data import make_loader, ORIG_HEIGHT
 
 
 def crop(x):
