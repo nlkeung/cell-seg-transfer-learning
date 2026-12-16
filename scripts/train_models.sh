@@ -1,8 +1,6 @@
 #! /bin/bash
-# Run every config in configs/ back to back, then shut down the VM.
-
-# Usage, from anywhere:
-#     nohup bash scripts/train_models.sh > train_all.log 2>&1 &
+# Runs all configs in configs/ back to back, then shut down VM.
+# Consider setting screen with tmux, pipe outputs with tee
 
 set -euo pipefail
 
