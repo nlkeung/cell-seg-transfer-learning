@@ -1,0 +1,11 @@
+# Exclude notebooks and reports from GitHub's language breakdown.
+*.ipynb   linguist-documentation
+*.tex     linguist-documentation
+*.bib     linguist-documentation
+docs/**   linguist-documentation
+
+# Never diff, merge, or change line endings in these files
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary

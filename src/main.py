@@ -27,7 +27,7 @@ from src.utils import (get_device, make_run_dir, plot_history, save_json,
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--config", default=ROOT / "configs" / "all_cells.yaml")
+    parser.add_argument("--config", default=ROOT / "configs" / "all_cells_bce.yaml")
     parser.add_argument("--quick", action="store_true",
                         help="smoke test, small subset and 2 epochs per stage")
     return parser.parse_args()

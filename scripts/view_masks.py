@@ -56,6 +56,10 @@ def main():
         ax_ann.add_collection(PolyCollection(polys, facecolors=colors, alpha=0.35))
         ax_ann.add_collection(PolyCollection(polys, facecolors="none",
                                              edgecolors=colors, linewidths=0.8))
+
+        height, width = pixels.shape[:2]
+        for ax in (ax_img, ax_ann):
+            ax.set(xlim=(-0.5, width - 0.5), ylim=(height - 0.5, -0.5))
         ax_img.set_title(im["file_name"], fontsize=10)
         ax_ann.set_title(f"{len(anns)} cells", fontsize=10)
 
