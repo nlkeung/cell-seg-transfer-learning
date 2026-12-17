@@ -1,4 +1,5 @@
 .DS_Store
 data/
 runs/
+weights/
 src/__pycache__/
