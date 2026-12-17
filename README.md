@@ -79,7 +79,7 @@ However, to run and train these models, you will need to download and pre-proces
 
 ### Notebooks
 
-These notebooks are intended for exploration and demonstration. For reproducible training and evaluation, see the scripts and configuration files described above.
+These notebooks are intended for exploration and demonstration. For reproducible training and evaluation, see the scripts and configuration files described below.
 
 | Notebook | Description |
 | -- | -- |
