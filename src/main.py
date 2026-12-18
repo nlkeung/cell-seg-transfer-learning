@@ -19,7 +19,7 @@ import yaml
 from src.data import ROOT, filter_cell_types, get_split, load_manifest, make_loader
 from src.eval import evaluate_test
 from src.model import build_model, count_trainable, freeze_encoder, unfreeze_encoder
-from src.loss import BCEDiceWithLogitsLoss
+from src.loss import BCEDiceWithLogitsLoss, BCELovaszWithLogitsLoss
 from src.train import fit
 from src.utils import (get_device, make_run_dir, plot_history, save_json,
                        save_summary)
@@ -82,6 +82,8 @@ def main():
         loss_fn = BCEDiceWithLogitsLoss(bce_weight=0.5, dice_weight=0.5)
     elif config["loss"] == "dice":
         loss_fn = smp.losses.DiceLoss(mode="binary", from_logits=True)
+    elif config["loss"] == "bce_lovasz":
+        loss_fn = BCELovaszWithLogitsLoss(bce_weight=0.5, lovasz_weight=0.5)
     else:
         raise ModuleNotFoundError("Unrecognized loss function")
 

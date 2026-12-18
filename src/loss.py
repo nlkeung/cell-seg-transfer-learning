@@ -18,5 +18,24 @@ class BCEDiceWithLogitsLoss(nn.Module):
         self.dice_weight = dice_weight
 
     def forward(self, logits, targets):
-        return (self.bce_weight * self.bce(logits, targets)
-                + self.dice_weight * self.dice(logits, targets))
+        return (self.bce_weight * self.bce(logits, targets) + 
+                self.dice_weight * self.dice(logits, targets))
+
+class BCELovaszWithLogitsLoss(nn.Module):
+    """Combines BCE with Lovasz loss.
+    
+    Lovasz is calculated per-image, unlike for Dice.
+    """
+
+    def __init__(self, bce_weight=0.5, lovasz_weight=0.5):
+            super().__init__()
+    
+            self.bce = nn.BCEWithLogitsLoss(reduction="mean")
+            self.lovasz = smp.losses.LovaszLoss(mode="binary", from_logits=True, per_image=True)
+            
+            self.bce_weight = bce_weight
+            self.lovasz_weight = lovasz_weight
+    
+    def forward(self, logits, targets):
+        return (self.bce_weight * self.bce(logits, targets) + 
+                self.lovasz_weight * self.lovasz(logits, targets))
