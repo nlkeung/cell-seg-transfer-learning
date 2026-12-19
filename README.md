@@ -24,11 +24,12 @@ Overall, UNet-All performed at least as well as the other eight specialist model
   <img src="docs/figures/models_Dice_heatmap.png" alt="UNet-All predictions" width="700">
 </p>
 
-To learn more about the project, see the notebooks included in the repo:
+Along with training with different cell types, this project also compares the performance of UNet-All before and after unfreezing the encoder. Finally, the project compares model performance with of BCE, Dice, and Lovasz losses. In general, finetuning and different training losses show marginal improvements, but more replicate runs are needed. To learn more about the project, see the notebooks included in the repo:
 - `01_data_exploration.ipynb`
 - `02_training_pipeline.ipynb`
 - `03-evaluate_models.ipynb`
 - `04-unet-all_demo.ipynb`
+- `05-loss_comparisons.ipynb`
 
 A written report on the full project, is included in `docs/final_report.pdf`. 
 
